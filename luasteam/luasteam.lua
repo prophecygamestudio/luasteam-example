@@ -28,6 +28,10 @@ local library_files = {
     linux64 = "luasteam/linux64_luasteam.so",
     osx = "luasteam/osx_luasteam.so"
 }
+if love.filesystem.isFused() then
+    -- if filesystem is fused then mount the base directory for loading external files
+    love.filesystem.mount(love.filesystem.getSourceBaseDirectory(), "")
+end
 
 -- Detect platform and load the appropriate library
 local function loadLuasteam()
