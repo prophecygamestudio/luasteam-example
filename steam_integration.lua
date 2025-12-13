@@ -279,7 +279,7 @@ function steam_integration.unlockAchievement(achievement_id)
         
         -- Check if already unlocked
         if userStats.getAchievement then
-            local achieved = userStats.getAchievement(achievement_id)
+            local status, achieved = userStats.getAchievement(achievement_id) -- achieved status is returned as the 2nd argument
             if achieved then
                 return -- Already unlocked
             end
