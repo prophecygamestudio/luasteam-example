@@ -28,6 +28,10 @@ local library_files = {
     linux64 = "luasteam/linux64_luasteam.so",
     osx = "luasteam/osx_luasteam.so"
 }
+if love.filesystem.isFused() then
+    -- if filesystem is fused then mount the base directory for loading external files
+    love.filesystem.mount(love.filesystem.getSourceBaseDirectory(), "")
+end
 
 -- Detect platform and load the appropriate library
 local function loadLuasteam()
@@ -67,7 +71,7 @@ local function loadLuasteam()
     
     -- For Love2D, we need to get the actual filesystem path
     -- love.filesystem.getSource() returns the directory containing the .love file or source
-    local source = love.filesystem.getSource()
+    local source = love.filesystem.getSourceBaseDirectory() -- Get the base directory
     local full_path
     
     if source then
